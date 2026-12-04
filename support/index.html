@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Deltum</title>
+  <meta name="description" content="Get help with Deltum, report a bug, report objectionable AI output, configure an AI provider, or delete your data.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23171713'/%3E%3Cpath d='M32 14 50 48H14z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap site-row">
+      <a class="brand" href="../"><span class="mark">Δ</span> Deltum</a>
+      <nav class="primary" aria-label="Primary">
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Help</p>
+    <h1>Support &amp; content reports</h1>
+    <p class="lead">Deltum is a local-first app with no account system. Most help starts with the app's Settings, and the public support tracker is where we handle bugs and content reports.</p>
+
+    <div class="notice">
+      <p><strong>Report objectionable AI output.</strong> If a generated card, image, or reply is harmful, illegal, or violates the <a href="../terms/">Terms of Use</a>, open a <a href="https://github.com/Anderson-Hyl/deltum-support/issues/new?template=content_report.yml">content report</a>. Include the prompt, the output, the provider and model, and the date. Do not include API keys or private data.</p>
+    </div>
+
+    <h2>Choose a path</h2>
+    <div class="grid">
+      <article class="card">
+        <h3><a href="https://github.com/Anderson-Hyl/deltum-support/issues/new?template=content_report.yml">Report AI content</a></h3>
+        <p>Report offensive, unsafe, or illegal output. We aim to acknowledge reports within two business days.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/Anderson-Hyl/deltum-support/issues/new?template=bug_report.yml">Report a bug</a></h3>
+        <p>Crashes, rendering problems, missing permissions, or a provider that will not connect.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/Anderson-Hyl/deltum-support/issues">Ask a question</a></h3>
+        <p>Setup, supported providers, App Hub, or anything else that is not a bug report.</p>
+      </article>
+      <article class="card">
+        <h3><a href="../privacy/">Privacy &amp; data</a></h3>
+        <p>What stays on your device, what goes to a provider, and how to delete local data.</p>
+      </article>
+    </div>
+
+    <h2>Common questions</h2>
+
+    <details>
+      <summary>How do I try Deltum without an API key?</summary>
+      <p>On first launch, open <strong>Examples &amp; Ideas</strong> (or <strong>Settings → Examples &amp; Ideas</strong>) and choose <strong>Packing Checklist</strong>, <strong>World Clock</strong>, or <strong>Split Bill</strong>. These built-in cards work offline and need no account or key. You can save them to App Hub.</p>
+    </details>
+
+    <details>
+      <summary>How do I connect an AI provider?</summary>
+      <p>Open <strong>Settings → AI Models</strong>, choose a provider, paste its API key, and load or enter a model ID. The key is stored in the Apple Keychain on your device and sent only to that provider. Deltum does not receive it. For a local <strong>Ollama</strong> server, enter the server URL and model; on iPhone or iPad the URL must be reachable on your local network.</p>
+    </details>
+
+    <details>
+      <summary>Why does a generation fail with “API key needed” or “Choose a model”?</summary>
+      <p>The selected provider needs both a key and a model before it can generate. Open <strong>Settings → AI Models</strong>, confirm the key is saved, and choose a model. If the provider's model list does not load, enter the model ID manually under <strong>Advanced</strong>.</p>
+    </details>
+
+    <details>
+      <summary>How do I delete my data?</summary>
+      <p>Delete individual conversations in the sidebar, saved cards in <strong>App Hub</strong>, and saved places in <strong>Saved Places</strong>. Clear provider keys in <strong>Settings → AI Models</strong>. Uninstalling Deltum removes its local app storage. There is no Deltum account or server-side copy of your conversations to delete.</p>
+    </details>
+
+    <details>
+      <summary>Does Deltum send my conversations to a server?</summary>
+      <p>Your conversations and cards stay on your device. A generation request goes directly to the AI provider you configured. Deltum also runs a stateless turn router that receives only the current prompt and attachment kind to choose the output type; it does not store or log them. See the <a href="../privacy/">Privacy Policy</a> for the full list, including weather and place-search requests.</p>
+    </details>
+
+    <details>
+      <summary>What information should I include in a report?</summary>
+      <p>For a bug: device, OS version, Deltum version, steps to reproduce, what you expected, what happened, and a screenshot if possible. For a content report: the prompt, the output, the provider and model, and the date. Never include API keys, passwords, or other secrets in a public issue.</p>
+    </details>
+
+    <h2>Response times</h2>
+    <p>We aim to acknowledge bug reports and content reports within two business days. Reports are handled in the public tracker; please avoid posting sensitive personal information. If you need to share a screenshot with private data, redact it first.</p>
+
+    <h2>Before you post</h2>
+    <ul>
+      <li>A free GitHub account is required to open an issue.</li>
+      <li>Search existing issues first; adding to an existing report helps.</li>
+      <li>Do not post API keys, passwords, or private conversation content.</li>
+      <li>For content reports, include the provider and model so we can reproduce the behavior.</li>
+    </ul>
+
+    <p class="small">Deltum is not a substitute for professional advice. AI output can be inaccurate or offensive; report it and do not rely on it for medical, legal, financial, or safety-critical decisions.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap footer-row">
+      <span>© 2026 Deltum. All rights reserved.</span>
+      <span class="legal-nav">
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
