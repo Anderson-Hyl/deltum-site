@@ -1,27 +1,29 @@
 :root {
   color-scheme: light dark;
-  --bg: #f4f1ea;
-  --card: #fffdf8;
-  --ink: #171613;
-  --muted: #6d675c;
-  --line: #ddd5c6;
-  --accent: #cf4528;
-  --accent-soft: #f7e2d8;
-  --code: #ede7db;
+  --bg: #f7f7f5;
+  --card: #fff;
+  --ink: #141413;
+  --muted: #60605e;
+  --line: #dededc;
+  --accent: #c93b1b;
+  --accent-soft: #f8e8e3;
+  --code: #efefed;
+  --signal: #e84a27;
   --radius: 14px;
   --max: 820px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121210;
-    --card: #1b1a17;
-    --ink: #f1ede4;
-    --muted: #aaa398;
-    --line: #34312b;
+    --bg: #0d0e10;
+    --card: #181a1e;
+    --ink: #f5f6f8;
+    --muted: #a7a9ad;
+    --line: #303239;
     --accent: #ff8a65;
-    --accent-soft: #3a241d;
-    --code: #26231e;
+    --accent-soft: #35211f;
+    --code: #22252b;
+    --signal: #ff7a54;
   }
 }
 
@@ -44,6 +46,11 @@ a {
 }
 
 a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 
 .wrap {
   width: min(100% - 40px, var(--max));
@@ -68,22 +75,13 @@ header.site {
   gap: 10px;
   color: var(--ink);
   text-decoration: none;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font: 550 20px/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .brand:hover { text-decoration: none; }
 
-.mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: var(--bg);
-  font: 650 17px/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-}
+.mark { width: 32px; height: 32px; display: block; }
 
 nav.primary {
   display: flex;
@@ -97,7 +95,8 @@ nav.primary a {
   text-decoration: none;
 }
 
-nav.primary a:hover { color: var(--ink); }
+nav.primary a:hover,
+nav.primary a[aria-current="page"] { color: var(--ink); }
 
 main { padding: 46px 0 64px; }
 
@@ -148,10 +147,6 @@ p { margin: 12px 0; }
   color: var(--muted);
   font-size: 13px;
   margin-top: 14px;
-}
-
-.hero {
-  padding-bottom: 8px;
 }
 
 .hero-actions {

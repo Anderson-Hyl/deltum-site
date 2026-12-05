@@ -3,80 +3,141 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deltum — a generative workspace for iPhone, iPad, and Mac</title>
-  <meta name="description" content="Deltum is a local-first generative workspace for iPhone, iPad, and Mac. Describe a goal and get prose, an image, or an interactive mini-app — with the AI provider you choose.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23171713'/%3E%3Cpath d='M32 14 50 48H14z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+  <title>Deltum — Make a tool just by asking</title>
+  <meta name="description" content="Deltum is a local-first workspace for iPhone, iPad, and Mac. Ask for an explanation, an image, or a mini-app you can use right in the chat.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deltum — Make a tool just by asking">
+  <meta property="og:description" content="Watch the introduction and try an interactive card from Deltum, a local-first workspace for iPhone, iPad, and Mac.">
+  <link rel="icon" type="image/svg+xml" href="assets/deltum-icon.svg">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/demo.js" defer></script>
 </head>
-<body>
+<body class="home">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap site-row">
-      <a class="brand" href="./"><span class="mark">Δ</span> Deltum</a>
+      <a class="brand" href="./" aria-current="page"><img class="mark" src="assets/deltum-icon.svg" width="32" height="32" alt="">deltum</a>
       <nav class="primary" aria-label="Primary">
-        <a href="privacy/">Privacy</a>
-        <a href="terms/">Terms</a>
+        <a href="#demo">Try a tool</a>
+        <a href="#how">How it works</a>
         <a href="support/">Support</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <p class="eyebrow">Local-first generative workspace</p>
-      <h1>Describe a goal. Get something you can use.</h1>
-      <p class="lead">Deltum is a generative workspace for iPhone, iPad, and Mac. It answers with prose, a generated image, or an interactive mini-app right inside the conversation — built with the AI provider you choose.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="support/">Get support</a>
-        <a class="button" href="privacy/">Read the privacy policy</a>
+  <main class="wrap" id="main">
+    <section class="home-hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">A workspace for iPhone, iPad, and Mac</p>
+        <h1 id="intro-title">Make a tool just by asking.</h1>
+        <p class="lead">Describe what you need. Deltum replies with an explanation, an image, or a mini-app you can use right in the chat.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://testflight.apple.com/join/ySE9Fcq3"><img class="testflight-icon" src="assets/testflight.webp" width="24" height="24" alt=""> Join on TestFlight</a>
+          <a class="button" href="#intro-video"><span aria-hidden="true">▶</span> Watch the introduction</a>
+        </div>
+        <p class="meta">No Deltum account. Built-in tools work offline.</p>
       </div>
-      <p class="meta">Built-in examples work offline, with no account and no API key.</p>
-    </section>
-
-    <section aria-labelledby="how">
-      <h2 id="how">Three ideas, one workspace</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Bring your own model</h3>
-          <p>Connect DeepSeek, OpenAI, Anthropic, Gemini, OpenRouter, Moonshot, Qwen, a custom endpoint, or a local Ollama server. Keys stay in the Apple Keychain on your device.</p>
-        </article>
-        <article class="card">
-          <h3>Keep the useful things</h3>
-          <p>Save a finished card to App Hub and keep using it after the conversation is gone. Built-in tools like the packing checklist, world clock, and split bill work without a model.</p>
-        </article>
-        <article class="card">
-          <h3>Stay in control</h3>
-          <p>Conversations, cards, and saved places live in a local SQLite database. No Deltum account, no advertising SDKs, and no cross-app tracking.</p>
-        </article>
+      <div class="showcase" aria-label="Deltum on iPhone" role="group">
+        <div class="showcase-header"><span>Inside Deltum</span><span>iPhone</span></div>
+        <div class="showcase-shots">
+          <figure>
+            <img src="assets/packing-checklist.webp" width="645" height="840" alt="A chat reply with four checkable packing items and a field for adding more.">
+            <figcaption>Packing Checklist</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/world-clock.webp" width="645" height="735" alt="A chat reply with a time dial and an adjustable meeting time for Tokyo, London, and New York.">
+            <figcaption>World Clock</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section aria-labelledby="legal">
-      <h2 id="legal">Help and legal</h2>
+    <section class="home-section two-up intro-film" id="intro-video" aria-labelledby="film-title">
+      <div class="section-copy">
+        <p class="eyebrow">Introduction · 1:42</p>
+        <h2 id="film-title">Meet Deltum.</h2>
+        <p id="film-summary">See a dinner receipt turn into an interactive tip splitter, then see how to save tools in App Hub and choose the AI model you want to use.</p>
+      </div>
+      <video class="intro-player" controls playsinline preload="none" width="1440" height="810" poster="assets/video/deltum-intro-poster.webp" aria-labelledby="film-title" aria-describedby="film-summary">
+        <source src="assets/video/deltum-intro-web.mp4" type="video/mp4">
+        <a href="assets/video/deltum-intro-web.mp4">Download the Deltum introduction (MP4)</a>
+      </video>
+    </section>
+
+    <section class="home-section two-up" id="demo" aria-labelledby="demo-title">
+      <div class="section-copy">
+        <p class="eyebrow">Interactive demo</p>
+        <h2 id="demo-title">A reply you can use.</h2>
+        <p>“Split a $268 dinner bill four ways.” In Deltum, the reply can be a calculator you use right there in the chat. Change the total or the number of people to try it.</p>
+        <p class="meta">This is a browser version of the built-in Split Bill card. It doesn’t use AI or send what you enter anywhere.</p>
+      </div>
+      <form class="bill-demo" id="split-bill" action="#demo" aria-labelledby="bill-title">
+        <div class="bill-heading">
+          <h3 id="bill-title">Dinner Split</h3>
+          <span>Built-in example</span>
+        </div>
+        <fieldset disabled>
+          <legend class="sr-only">Bill details</legend>
+          <label for="bill">Bill total (USD)
+            <input id="bill" type="number" inputmode="decimal" min="0" max="9999999" step="0.01" value="268.00" required>
+          </label>
+          <label for="party">People
+            <input id="party" type="number" inputmode="numeric" min="1" max="99" step="1" value="4" required>
+          </label>
+        </fieldset>
+        <div class="bill-result">
+          <span id="share-label">Per person</span>
+          <output id="share" for="bill party" aria-labelledby="share-label">$67.00</output>
+          <span id="bill-hint" class="bill-hint" aria-live="polite">Rounded to the nearest cent.</span>
+        </div>
+        <p class="meta demo-fallback">Enable JavaScript to edit the example.</p>
+      </form>
+    </section>
+
+    <section class="home-section two-up" id="how" aria-labelledby="how-title">
+      <div class="section-copy">
+        <p class="eyebrow">From chat to App Hub</p>
+        <h2 id="how-title">Keep the tools you make.</h2>
+        <ol class="workflow" role="list">
+          <li><p><strong>Describe a goal.</strong> Ask for a packing list, a calculator, or a chart in your own words.</p></li>
+          <li><p><strong>Use it in the chat.</strong> Check items off, change a value, or ask Deltum to revise the card.</p></li>
+          <li><p><strong>Add it to App Hub.</strong> Reopen the same tool and its data even after you delete the original conversation.</p></li>
+        </ol>
+      </div>
+      <figure class="hub-shot">
+        <img src="assets/app-hub.webp" width="860" height="664" alt="The App Hub grid with cards for Packing Checklist, World Clock, and Split Bill.">
+        <figcaption>App Hub · Saved tools in one place</figcaption>
+      </figure>
+    </section>
+
+    <section class="home-section ownership" aria-labelledby="ownership-title">
+      <p class="eyebrow">Setup and privacy</p>
+      <h2 id="ownership-title">Your model. Your workspace.</h2>
       <div class="grid">
         <article class="card">
-          <h3><a href="support/">Support &amp; content reports</a></h3>
-          <p>Report a bug, report objectionable AI output, ask about a provider, or find out how to delete your data.</p>
+          <h3>Choose your AI provider</h3>
+          <p>For live generation, connect a provider like DeepSeek, OpenAI, Anthropic, or Gemini with your own API key. You can also use a custom endpoint or your own Ollama server. Keys are stored in Apple Keychain.</p>
+          <a href="support/#providers">Set up a provider <span aria-hidden="true">→</span></a>
         </article>
         <article class="card">
-          <h3><a href="privacy/">Privacy policy</a></h3>
-          <p>What stays on your device, what goes to the provider you choose, and the one stateless Deltum endpoint involved in generation.</p>
-        </article>
-        <article class="card">
-          <h3><a href="terms/">Terms of use</a></h3>
-          <p>The license, acceptable-use rules, AI-output disclaimer, and the limits of the service.</p>
+          <h3>Keep your workspace on your device</h3>
+          <p>Conversations and cards are saved locally. Generation requests go to your chosen AI provider, and Deltum’s stateless router may use the current prompt to pick the output type. No advertising or analytics SDKs.</p>
+          <a href="privacy/">Read the privacy policy <span aria-hidden="true">→</span></a>
         </article>
       </div>
+      <p class="meta">Requires iOS 26, iPadOS 26, or macOS 26 or later.</p>
     </section>
   </main>
 
   <footer class="site">
     <div class="wrap footer-row">
-      <span>© 2026 Deltum. All rights reserved.</span>
-      <span class="legal-nav">
+      <span>© 2026 Deltum</span>
+      <nav class="legal-nav" aria-label="Footer">
         <a href="privacy/">Privacy</a>
         <a href="terms/">Terms</a>
-        <a href="support/">Support</a>
-      </span>
+        <a href="support/">Support &amp; content reports</a>
+      </nav>
     </div>
   </footer>
 </body>

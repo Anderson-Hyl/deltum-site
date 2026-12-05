@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Deltum app icon">
+  <defs>
+    <radialGradient id="doorway" cx="757.76" cy="798.72" r="542.72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E84A27" stop-opacity=".54"/>
+      <stop offset=".40" stop-color="#E84A27" stop-opacity=".27"/>
+      <stop offset=".78" stop-color="#E84A27" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#E84A27" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="mask"><rect width="1024" height="1024" rx="230"/></clipPath>
+    <linearGradient id="tile" x2="100%" y2="100%"><stop stop-color="#222226"/><stop offset="1" stop-color="#0D0E10"/></linearGradient>
+  </defs>
+  <g clip-path="url(#mask)">
+    <rect width="1024" height="1024" fill="url(#tile)"/>
+    <rect width="1024" height="1024" fill="url(#doorway)"/>
+    <path transform="translate(153.6 153.6) scale(.70)" fill="#F7F7F5" d="M 197.96 864 A 88 88 0 0 1 121.72 732 L 435.8 188 A 88 88 0 0 1 588.2 188 L 881.52 696 H 752.2 L 512 280 L 239.48 752 H 864 V 864 Z"/>
+  </g>
+</svg>
