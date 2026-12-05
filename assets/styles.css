@@ -8,7 +8,6 @@
   --accent: #c93b1b;
   --accent-soft: #f8e8e3;
   --code: #efefed;
-  --signal: #e84a27;
   --radius: 14px;
   --max: 820px;
 }
@@ -23,7 +22,6 @@
     --accent: #ff8a65;
     --accent-soft: #35211f;
     --code: #22252b;
-    --signal: #ff7a54;
   }
 }
 

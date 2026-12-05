@@ -6,7 +6,7 @@ To preview locally, run `python3 -m http.server 8000` from this directory and op
 
 ## TestFlight
 
-The homepage links to the public invite for Deltum’s External Testers group. `assets/testflight.webp` uses Apple’s [TestFlight App Store artwork](https://apps.apple.com/us/app/testflight/id899247664).
+The homepage links to the public invite for Deltum’s External Testers group.
 
 ## Product assets
 

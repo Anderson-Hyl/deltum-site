@@ -62,14 +62,8 @@
 .home .hero-actions { margin-top: 28px; }
 .home .hero-actions .button { min-height: 46px; padding-inline: 18px; }
 
-.home .hero-actions .primary {
-  background: var(--signal);
-  color: #141413;
-  border-color: transparent;
-}
-
-.home .hero-actions .primary:hover { border-color: #141413; }
-.testflight-icon { display: block; flex-shrink: 0; border-radius: 6px; }
+.home .hero-actions .primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+.testflight-icon { flex: none; }
 
 .showcase {
   padding: clamp(12px, 2vw, 24px);
