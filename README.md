@@ -6,7 +6,7 @@ To preview locally, run `python3 -m http.server 8000` from this directory and op
 
 ## TestFlight
 
-The homepage links to the public invite for Deltum’s External Testers group.
+The homepage uses a custom badge that links to the public invite for Deltum’s External Testers group. It is not an official Apple App Store badge.
 
 ## Product assets
 

@@ -59,11 +59,25 @@
   line-height: 1.5;
 }
 
-.home .hero-actions { margin-top: 28px; }
+.home .hero-actions { align-items: center; margin-top: 28px; }
 .home .hero-actions .button { min-height: 46px; padding-inline: 18px; }
 
-.home .hero-actions .primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+.home .hero-actions .testflight-badge {
+  gap: 9px;
+  min-height: 56px;
+  padding: 6px 13px 7px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  line-height: 1;
+}
+
+.home .hero-actions .testflight-badge:hover { background: #202020; }
 .testflight-icon { flex: none; }
+.testflight-label { display: grid; gap: 3px; }
+.testflight-label span { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.testflight-label strong { font-size: 23px; font-weight: 650; letter-spacing: -.025em; }
 
 .showcase {
   padding: clamp(12px, 2vw, 24px);
