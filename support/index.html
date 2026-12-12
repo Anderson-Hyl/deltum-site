@@ -23,10 +23,10 @@
   <main class="wrap">
     <p class="eyebrow">Help</p>
     <h1>Support &amp; content reports</h1>
-    <p class="lead">Deltum is a local-first app with no account system. Most help starts with the app's Settings, and the public support tracker is where we handle bugs and content reports.</p>
+    <p class="lead">Start with a built-in tool, connect a model or get help with a saved card. You can use Deltum without a Deltum account.</p>
 
     <div class="notice">
-      <p><strong>Report objectionable AI output.</strong> If a generated card, image, or reply is harmful, illegal, or violates the <a href="../terms/">Terms of Use</a>, open a <a href="https://github.com/Anderson-Hyl/deltum-support/issues/new?template=content_report.yml">content report</a>. Include the prompt, the output, the provider and model, and the date. Do not include API keys or private data.</p>
+      <p><strong>Report harmful AI output.</strong> Choose <strong>Report AI Output</strong> in the response menu or in <strong>Settings → Support &amp; Safety</strong>. You can also <a href="https://github.com/Anderson-Hyl/deltum-support/issues/new?template=content_report.yml">open a content report</a>. Reports are public. Remove personal details, API keys and private content before posting.</p>
     </div>
 
     <h2>Choose a path</h2>
@@ -51,48 +51,74 @@
 
     <h2>Common questions</h2>
 
-    <details>
-      <summary>How do I try Deltum without an API key?</summary>
-      <p>On first launch, open <strong>Examples &amp; Ideas</strong> (or <strong>Settings → Examples &amp; Ideas</strong>) and choose <strong>Packing Checklist</strong>, <strong>World Clock</strong>, or <strong>Split Bill</strong>. These built-in cards work offline and need no account or key. You can save them to App Hub.</p>
+    <details id="examples">
+      <summary>How can I try Deltum without an API key?</summary>
+      <p>Open <strong>Settings → Examples &amp; Ideas</strong>. Under <strong>Ready to open</strong>, choose <strong>Split Bill</strong> and change the group size from four to five. A $268 dinner now costs $53.60 per person. Included examples work offline.</p>
+      <p>In <strong>Hum a Skyline</strong>, choose <strong>Draw with test tones</strong> to try it without a microphone. To hum, choose <strong>Open App</strong> and allow microphone access. A starter that asks the model to create a new tool needs a connected model.</p>
     </details>
 
-    <details id="providers">
-      <summary>How do I connect an AI provider?</summary>
-      <p>Open <strong>Settings → AI Models</strong>, choose a provider, paste its API key, and load or enter a model ID. The key is stored in the Apple Keychain on your device and sent only to that provider. Deltum does not receive it. For a local <strong>Ollama</strong> server, enter the server URL and model; on iPhone or iPad the URL must be reachable on your local network.</p>
+    <details id="providers" open>
+      <summary>How do I connect an AI model?</summary>
+      <p>Open <strong>Settings → AI Models</strong>. Choose a provider, enter an API key if required, then choose <strong>Load Models</strong>. Select a model and choose <strong>Use in Chat</strong>. You can also enter the model ID manually. Deltum saves provider keys in Apple Keychain.</p>
+      <p>For <strong>Ollama</strong>, enter a server address your device can reach under <strong>Advanced</strong>. On an iPhone or iPad, use the computer’s local network address. A server running on the same Mac as Deltum can use the default local address.</p>
+      <p>For image generation or photo editing, check the <strong>Image Generation</strong> section. It can use Google Gemini or OpenAI even when your chat uses a different model.</p>
     </details>
 
-    <details>
-      <summary>Why does a generation fail with “API key needed” or “Choose a model”?</summary>
-      <p>The selected provider needs both a key and a model before it can generate. Open <strong>Settings → AI Models</strong>, confirm the key is saved, and choose a model. If the provider's model list does not load, enter the model ID manually under <strong>Advanced</strong>.</p>
+    <details id="generation">
+      <summary>What if I see “API key needed,” “Choose a model” or a timeout?</summary>
+      <p>Check the active model and any required key in <strong>Settings → AI Models</strong>. Confirm that your provider allows access to that model. For a timeout, check your connection and try a shorter request. If the problem continues, try another configured model. A provider may count each retry toward your usage.</p>
     </details>
 
-    <details>
+    <details id="web-search">
+      <summary>How do I search the web for one message?</summary>
+      <p>Start a new text request without an attachment. Turn on the globe beside the message field and send your question. Search turns off after sending. Check <strong>Web Sources</strong> on the resulting card to open the cited pages.</p>
+      <p>Deltum’s hosted search can send up to 240 characters of your message to Tavily or Exa and provide results to your model. Leave out sensitive information. If the search returns no results, try a more specific query. If you reach a shared search limit, try later or send without the globe. <a href="../privacy/#web-search">How search handles data</a>.</p>
+    </details>
+
+    <details id="personal">
+      <summary>Can I see my calendar or reminders without sending the items to AI?</summary>
+      <p>Yes. When Deltum offers <strong>Read Calendar</strong> or <strong>Read Reminders</strong>, choose it and grant access to view items on this device. Your typed request may go to a model. Reading the items keeps them local.</p>
+      <p>Choose <strong>Build Interactive Card</strong> only if you want to send the displayed titles and dates to your model. Save the resulting card to App Hub to keep a local copy. To change access later, open your device’s <strong>Privacy &amp; Security</strong> settings. <a href="../privacy/#personal">What the model receives</a>.</p>
+    </details>
+
+    <details id="weather">
+      <summary>Can I check weather without sharing my current location?</summary>
+      <p>Search for a city instead of choosing <strong>Use my location</strong>. Check the provider shown before submitting a place or confirming the area for weather. Depending on configuration, the lookup can use Apple Maps, Apple Weather or WeatherAPI.com through Deltum’s weather service. <a href="../privacy/#lookups">See the lookup destinations</a>.</p>
+    </details>
+
+    <details id="saved-tools">
+      <summary>How do I keep a tool after deleting a chat?</summary>
+      <p>Open the card menu and choose <strong>Add to App Hub</strong>. Reopen the tool in App Hub to check what it saved before deleting the chat. Each tool determines which changes it saves. A tool you keep in App Hub can remain after you delete the conversation.</p>
+    </details>
+
+    <details id="deletion">
       <summary>How do I delete my data?</summary>
-      <p>Delete individual conversations in the sidebar, saved cards in <strong>App Hub</strong>, and saved places in <strong>Saved Places</strong>. Clear provider keys in <strong>Settings → AI Models</strong>. Uninstalling Deltum removes its local app storage. There is no Deltum account or server-side copy of your conversations to delete.</p>
+      <p>Delete conversations in the sidebar, saved tools in <strong>App Hub</strong> and places in <strong>Saved Places</strong>. Clear saved keys in <strong>Settings → AI Models</strong>. Remove events or reminders you created in their respective system apps. For information already sent to a provider, consult that provider’s deletion options.</p>
     </details>
 
-    <details>
-      <summary>Does Deltum send my conversations to a server?</summary>
-      <p>Your conversations and cards stay on your device. A generation request goes directly to the AI provider you configured. Deltum also runs a stateless turn router that receives only the current prompt and attachment kind to choose the output type; it does not store or log them. See the <a href="../privacy/">Privacy Policy</a> for the full list, including weather and place-search requests.</p>
+    <details id="requests">
+      <summary>What leaves my device?</summary>
+      <p>Generation requests go to the model endpoint you configure. Depending on the task, they can include relevant chat context, attachments or card source. Some configurations also use a separate service to <a href="../privacy/#routing">classify the current request</a>. Hosted search and weather lookups can work independently of that service.</p>
+      <p>See the <a href="../privacy/">Privacy Policy</a> for what each service receives and what stays on your device.</p>
     </details>
 
-    <details>
-      <summary>What information should I include in a report?</summary>
-      <p>For a bug: device, OS version, Deltum version, steps to reproduce, what you expected, what happened, and a screenshot if possible. For a content report: the prompt, the output, the provider and model, and the date. Never include API keys, passwords, or other secrets in a public issue.</p>
+    <details id="reporting">
+      <summary>What should I include in a report?</summary>
+      <p>For bugs, include the device, OS and Deltum versions, steps to reproduce, expected result and actual result. For AI content, give the date, provider and model, and a short description of the prompt and response. Use a sanitized example if possible. Check screenshots for private details before uploading.</p>
     </details>
 
     <h2>Response times</h2>
-    <p>We aim to acknowledge bug reports and content reports within two business days. Reports are handled in the public tracker; please avoid posting sensitive personal information. If you need to share a screenshot with private data, redact it first.</p>
+    <p>We aim to acknowledge bug reports and content reports within two business days. You can follow replies in the public tracker.</p>
 
     <h2>Before you post</h2>
     <ul>
       <li>A free GitHub account is required to open an issue.</li>
-      <li>Search existing issues first; adding to an existing report helps.</li>
+      <li>Search for an existing report before opening another one.</li>
       <li>Do not post API keys, passwords, or private conversation content.</li>
       <li>For content reports, include the provider and model so we can reproduce the behavior.</li>
     </ul>
 
-    <p class="small">Deltum is not a substitute for professional advice. AI output can be inaccurate or offensive; report it and do not rely on it for medical, legal, financial, or safety-critical decisions.</p>
+    <p class="small">Deltum is not a substitute for professional advice. AI output can be inaccurate or offensive. Do not rely on it for medical, legal, financial or safety-critical decisions.</p>
   </main>
 
   <footer class="site">

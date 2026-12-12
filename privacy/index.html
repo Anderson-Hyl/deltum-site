@@ -23,66 +23,67 @@
   <main class="wrap">
     <p class="eyebrow">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="meta"><span class="updated">Last updated December 4, 2026</span></p>
+    <p class="meta"><span class="updated">Last updated December 12, 2026</span></p>
 
     <div class="notice">
-      <p><strong>The short version.</strong> Deltum has no account and no central database of your conversations. Chats, cards, and saved places stay on your device. API keys stay in the Apple Keychain. When you generate something, your prompt and any attachment go to the AI provider you configured. A stateless Deltum router may receive the current prompt to decide what kind of output to make; it does not store or log it. Weather and place-search cards can send coordinates or a city name to Open-Meteo. Native lookups explain when they use Apple Maps or send the approximate area to Apple Weather or Open-Meteo. Deltum does not track you or use advertising or analytics SDKs.</p>
+      <p><strong>The short version.</strong> Deltum keeps chats and saved tools on your device. You don’t need a Deltum account. When you generate or revise something, the model you connect receives the request. <a href="#routing">Routing</a>, <a href="#lookups">web search and live lookups</a> can involve other services. You choose separately whether to <a href="#personal">share Calendar or Reminders items</a> with your model. Deltum does not track you or use advertising or analytics SDKs.</p>
     </div>
 
     <h2>1. Data stored on your device</h2>
-    <p>Deltum stores the following locally on your iPhone, iPad, or Mac:</p>
+    <p>Deltum stores app data locally on your iPhone, iPad or Mac.</p>
     <ul>
-      <li><strong>Conversations, generated cards, native map and air-quality results (including the approximate area and source), App Hub items, and saved places</strong> in an app-private SQLite database. Apple Weather readings are shown temporarily and are not saved.</li>
-      <li><strong>API keys</strong> for the AI providers you configure in the Apple Keychain (<code>SecItem</code>). They are not sent to Deltum.</li>
-      <li><strong>Preferences</strong> such as appearance, selected provider, model IDs, and base URLs in <code>UserDefaults</code>.</li>
+      <li>A private database holds conversations, cards, App Hub items, saved places, and native map and air quality results, including the approximate area and source. Native weather readings are temporary. <a href="#personal">Cards built from your calendar or reminders</a> have separate storage rules.</li>
+      <li>Apple Keychain stores the API keys you save for your AI providers. Deltum uses these keys to authenticate requests to the endpoints you configure.</li>
+      <li>Local preferences include your appearance settings, selected provider, model IDs and server addresses.</li>
     </ul>
-    <p>There is no Deltum account and no CloudKit or iCloud sync in this version. Deleting a conversation, an App Hub item, or a saved place removes it from the app. Clearing a key in <strong>Settings → AI Models</strong> removes it from the Keychain. Uninstalling Deltum removes its local app storage.</p>
+    <p>Deltum does not sync this database through iCloud. A tool you add to App Hub can remain there after you delete the chat. <a href="#choices">Manage saved items and keys</a>.</p>
 
-    <h2>2. AI providers you choose (bring your own key)</h2>
-    <p>Deltum is a bring-your-own-key client. When you send a message or attachment with a cloud provider configured, the request goes <strong>directly from your device</strong> to that provider's endpoint. Deltum does not operate a proxy for these requests and does not receive a copy.</p>
-    <p>Depending on the provider, the request can include your prompt, the system instructions that describe Deltum's card format, the relevant card source, and any image, PDF, or CSV attachment you chose to send. Each provider's own privacy policy and terms apply, including how it handles retention and model training. Supported providers include DeepSeek, OpenAI, Anthropic, Google Gemini, OpenRouter, Moonshot, Alibaba Cloud (Qwen), a custom OpenAI-compatible endpoint, and a local Ollama server you run yourself.</p>
+    <h2>2. AI providers you choose</h2>
+    <p>Built-in examples work offline. For generation, your device sends requests directly to the model endpoint you configure. Deltum does not proxy those model requests. A request can include your prompt, relevant earlier messages, instructions for the model, card source, and images, PDFs or CSV files you attach. If you request an image or photo edit, Deltum can use a configured Google Gemini or OpenAI connection even when you use a different model for chat. Check <strong>Settings → AI Models → Image Generation</strong> for the active image provider.</p>
+    <p>Options include DeepSeek, OpenAI, Anthropic, Google Gemini, OpenRouter, Moonshot, Alibaba Cloud (Qwen), a custom OpenAI-compatible endpoint, and an Ollama server you run. Each provider’s terms and privacy policy govern how it handles your requests, including retention and model training.</p>
     <p>On a local Mac build outside the App Sandbox, Deltum can also use the Codex CLI installed on that Mac. The CLI is hidden in the sandboxed TestFlight and App Store builds. If you use it, the CLI's relationship with its provider is between you and that provider.</p>
 
-    <h2>3. The turn router</h2>
-    <p>When configured, Deltum sends a small classification request to <code>https://router.deltum.app</code> to decide whether a turn calls for a native lookup, a text reply, a generated image, or an interactive card. The request contains:</p>
-    <ul>
-      <li>the current message text (up to 600 characters),</li>
-      <li>whether an attachment is present, and its kind (for example <code>image</code>, <code>pdf</code>, or <code>none</code>).</li>
-    </ul>
-    <p>The router does not receive your conversation history, saved cards, API keys, account information, or persistent identifiers. It does not log or store prompt text. The classification itself is processed by our routing model provider, <strong>TypeSafe AI</strong>, on Deltum's behalf; it is not used to train a model or to build a profile of you. If the router is unavailable, Deltum can classify the prompt on your device, use a TypeSafe routing key you configured, or ask the AI provider you selected in Settings. These fallback requests use the current prompt and attachment kind, not the attachment contents or device data. Coordinates acquired by a native lookup and its readings are not sent to an AI provider.</p>
+    <h2 id="routing">3. Optional request routing</h2>
+    <p>Deltum decides whether to show a native lookup, a text reply, an image or an interactive card. This can happen on your device. Depending on configuration, the app may also ask your selected AI provider, use a TypeSafe AI connection you configure or use Deltum’s hosted router.</p>
+    <p>When enabled, Deltum’s hosted router at <code>router.deltum.app</code> uses TypeSafe AI to classify the current message. It receives up to 600 characters, the type of attachment if present, and sometimes possible place names from that message. The hosted routing request excludes attachment contents, conversation history, saved cards, AI provider keys, account information and persistent identifiers. Deltum’s router does not log or store the prompt. The routing provider processes these classification requests on Deltum’s behalf without using them to train a model or build a profile of you. Hosted web search is a separate service.</p>
 
-    <h2>4. Live data lookups</h2>
-    <p>Some generated cards can ask the Deltum host for read-only live data from fixed endpoints. Native lookups run only after you choose to start them:</p>
-    <table>
+    <h2 id="lookups">4. Web search and live lookups</h2>
+    <p id="web-search"><strong>Web search.</strong> When you turn on the globe for a message and send it, Deltum uses up to 240 characters of that message as the search query. Its hosted search service can forward the query to Tavily or Exa. Cloudflare limits requests by connecting IP address, and the service keeps provider usage counts. Search results, including excerpts and links, can go to your selected model to build the card. The card keeps source titles and links. Keep private details out of search queries.</p>
+    <p><strong>Public data for tools.</strong> Deltum can look up public data such as city weather or currency rates to answer your request. The model can help identify the city or currencies and receive the results. A generated card can request supported data through Deltum. The card cannot make arbitrary network requests or read your device coordinates.</p>
+    <p><strong>Native lookups.</strong> You choose when to submit a place or send an approximate area. Native weather readings and device coordinates obtained for the lookup are excluded from AI requests. A place name or address you type into a prompt is part of that prompt.</p>
+    <table aria-label="Live lookup destinations">
       <thead>
-        <tr><th>Capability</th><th>What is sent</th><th>Destination</th></tr>
+        <tr><th scope="col">Feature</th><th scope="col">What is sent</th><th scope="col">Destination</th></tr>
       </thead>
       <tbody>
-        <tr><td>Weather</td><td>Rounded coordinates (about 1 km) or a city name</td><td>Open-Meteo</td></tr>
-        <tr><td>Place search inside a generated card</td><td>The search query (for example, a city name)</td><td>Open-Meteo Geocoding</td></tr>
-        <tr><td>Current weather in chat</td><td>Rounded coordinates for the area you confirmed</td><td>Apple Weather</td></tr>
-        <tr><td>Air quality in chat (eligible builds only)</td><td>Rounded coordinates for the area you confirmed</td><td>Open-Meteo</td></tr>
-        <tr><td>Native place search and map</td><td>The place query you submit or the approximate map area</td><td>Apple Maps</td></tr>
-        <tr><td>Exchange rates</td><td>Currency codes only</td><td>Frankfurter</td></tr>
+        <tr><td>Weather and place search for a tool</td><td>City name, search terms or coordinates for a chosen place</td><td>Open-Meteo and its geocoding service</td></tr>
+        <tr><td>Native place search and maps</td><td>Submitted place name or approximate map area</td><td>Apple Maps, or Deltum’s weather service and WeatherAPI.com for place names when configured</td></tr>
+        <tr><td>Current weather in chat</td><td>Rounded coordinates for the area you confirm</td><td>Apple Weather or Deltum’s weather service and WeatherAPI.com</td></tr>
+        <tr><td>Air quality or optional development weather fallback</td><td>Rounded coordinates for the area you confirm</td><td>Open-Meteo in eligible builds</td></tr>
+        <tr><td>Exchange rates</td><td>Currency codes</td><td>Frankfurter</td></tr>
       </tbody>
     </table>
-    <p>These services do not receive your API keys, conversation history, or Deltum identity. Generated cards cannot make arbitrary network requests: they run in a sandboxed frame with a strict content security policy that disables network access.</p>
 
     <h2>5. Device permissions</h2>
-    <p>Deltum asks for a system permission only when you explicitly trigger a mini-app or action that needs it:</p>
+    <p>Deltum requests permission when you choose a feature that needs it. You can change permissions in your device’s Privacy &amp; Security settings.</p>
+    <h3 id="personal">Calendar and Reminders</h3>
+    <ol>
+      <li><strong>Read on this device.</strong> Choose <strong>Read Calendar</strong> or <strong>Read Reminders</strong> and allow access to view event titles and times or incomplete reminders and due dates. Apple requires Full Access to read these items. Deltum clears the temporary results when you hide them, leave the view or put the app in the background.</li>
+      <li><strong>Choose whether to share.</strong> If you select <strong>Build Interactive Card</strong>, Deltum sends your selected model the titles, dates, times and all-day status of up to 50 displayed items, along with item counts. It excludes event notes and locations from this transfer. The resulting card and changes stay in memory unless you save a local copy to App Hub.</li>
+    </ol>
+    <p>Writing is a separate action. <strong>Add to Calendar</strong> or <strong>Save to Reminders</strong> writes the items you choose to the corresponding system app.</p>
+    <h3>Other device features</h3>
     <ul>
-      <li><strong>Location and heading:</strong> generated cards cannot read your device coordinates. A speedometer or compass can receive speed or heading after you enable sensors in its full-screen session. Deltum can obtain a foreground location fix when you choose “Save This Place” or tap “Use my location” in a native chat lookup. These lookups stop when they get a fix or are cancelled, never restart from history, and may store the result locally.</li>
-      <li><strong>Motion and fitness:</strong> live on-device sensor readings while a sensor card is open.</li>
-      <li><strong>Microphone:</strong> live acoustic levels or tuning inside an audio card. Audio is processed in memory; Deltum does not record it to disk or upload it.</li>
-      <li><strong>Camera:</strong> when you choose “Take Photo” or scan a QR code or barcode. A captured photo is sent to your AI provider only if you attach it to a message.</li>
-      <li><strong>Photos (add only):</strong> when you choose “Save Image” and confirm in the system share sheet.</li>
-      <li><strong>Calendar and reminders:</strong> when you tap “Add to Calendar” or “Save to Reminders”. Deltum writes the item you asked for; it does not read your existing calendar.</li>
-      <li><strong>Alarms and Live Activities (iOS):</strong> when you start a timer inside a card.</li>
+      <li><strong>Location and heading.</strong> Deltum can get a foreground location fix when you choose “Save This Place” or “Use my location.” The lookup stops when it gets a fix or you cancel. Opening history does not restart it. A speedometer or compass can receive speed or heading after you enable sensors in a full-screen session.</li>
+      <li><strong>Motion and fitness.</strong> A sensor card can use live readings while it is open.</li>
+      <li><strong>Microphone.</strong> Audio cards process sound in memory for features such as pitch and volume. Deltum does not save or upload the raw microphone audio.</li>
+      <li><strong>Camera and Photos.</strong> You can take a photo, scan a code or save an image. If you attach a photo and send it for generation or editing, the relevant AI provider receives it. Saving an image uses add-only Photos access.</li>
+      <li><strong>Alarms and Live Activities.</strong> On iOS, a timer you start in a card can use these features.</li>
     </ul>
     <p>Deltum does not request background location, background audio, contacts, health data, Bluetooth, or tracking permission.</p>
 
     <h2>6. Tracking, analytics, and advertising</h2>
-    <p>Deltum does not track you across apps or websites (<code>NSPrivacyTracking = false</code>). It contains no advertising SDKs, no behavioral analytics SDKs, and no third-party tracking pixels. The app writes local performance diagnostics to the system log; those stay on your device and are not uploaded to Deltum.</p>
+    <p>Deltum does not track you across apps or websites (<code>NSPrivacyTracking = false</code>). It contains no advertising SDKs, no behavioral analytics SDKs, and no third-party tracking pixels. The app writes local diagnostics, such as request timing and errors, to the system log. Deltum does not upload those logs to its servers.</p>
 
     <h2>7. Apple App Store and TestFlight</h2>
     <p>Apple processes App Store downloads, TestFlight distribution, crash reports, and any purchase or subscription. Deltum does not receive your payment method or full Apple Account credentials. Apple's privacy policy applies to Apple's services.</p>
@@ -90,27 +91,26 @@
     <h2>8. Children</h2>
     <p>Deltum is not directed at children under 13. It can generate content on any topic, including content that may be inaccurate or unsuitable for children. Do not use Deltum if you are under 13, and supervise younger users.</p>
 
-    <h2>9. Your choices and rights</h2>
-    <p>Because Deltum does not have an account or a server-side copy of your content, there is no central profile to export or delete. You can:</p>
+    <h2 id="choices">9. Your choices and rights</h2>
+    <p>Deltum has no central account or conversation database to export or delete. You can manage local data directly.</p>
     <ul>
-      <li>delete conversations, cards, App Hub items, and saved places in the app;</li>
-      <li>clear provider keys in <strong>Settings → AI Models</strong>;</li>
-      <li>uninstall Deltum to remove its local storage;</li>
-      <li>contact us through the support tracker for questions about this policy.</li>
+      <li>Delete conversations, App Hub items and saved places in the app. Remove any saved copy in App Hub separately.</li>
+      <li>Clear provider keys in <strong>Settings → AI Models</strong>.</li>
+      <li>Change app permissions in your device settings. Manage events and reminders you added in Calendar or Reminders.</li>
     </ul>
-    <p>If you are in a jurisdiction with additional privacy rights, contact us and we will help with what we can control. Data sent directly to a third-party AI provider is governed by that provider's policy.</p>
+    <p>Deleting local content does not delete records held by a provider. Consult that provider’s privacy policy for its retention and deletion options. For questions about your rights or data Deltum controls, <a href="#contact">contact us</a>.</p>
 
     <h2>10. Security</h2>
-    <p>API keys are stored in the Apple Keychain. On macOS, Deltum runs in the App Sandbox with only the entitlements it needs. Generated cards run in a sandboxed frame with a strict content security policy, and native actions are performed by compiled host UI rather than by card JavaScript. No system is perfectly secure; keep your device and provider keys protected.</p>
+    <p>API keys are stored in the Apple Keychain. On macOS, the App Store and TestFlight builds run in the App Sandbox with only the entitlements it needs. Generated cards run in a sandboxed frame with a strict content security policy, and the app controls native actions. Keep your device and provider keys protected.</p>
 
     <h2>11. This website</h2>
-    <p>This site is served by GitHub Pages. It does not use cookies, analytics, fingerprinting, or third-party tracking. GitHub may process standard request metadata (such as an IP address and user agent) to serve the site and protect its service; GitHub's privacy statement applies.</p>
+    <p>This site is served by GitHub Pages. It does not use cookies, analytics, fingerprinting, or third-party tracking. GitHub may process standard request metadata (such as an IP address and user agent) to serve the site and protect its service. GitHub’s privacy statement applies.</p>
 
     <h2>12. Changes</h2>
     <p>We may update this policy as Deltum changes. The date at the top reflects the most recent revision. Material changes will be noted in the app's release notes.</p>
 
-    <h2>13. Contact</h2>
-    <p>Questions or concerns about this policy? Open an issue at <a href="https://github.com/Anderson-Hyl/deltum-support/issues">github.com/Anderson-Hyl/deltum-support</a>. Please do not include API keys or other secrets in a public issue.</p>
+    <h2 id="contact">13. Contact</h2>
+    <p>Questions or concerns about this policy? Open an issue at <a href="https://github.com/Anderson-Hyl/deltum-support/issues">the public Deltum support tracker</a>. Leave out API keys, personal records and private conversations.</p>
   </main>
 
   <footer class="site">
