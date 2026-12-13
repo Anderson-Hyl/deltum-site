@@ -152,6 +152,15 @@
   background: #0d0e10;
 }
 
+.skyline-player {
+  justify-self: center;
+  width: min(100%, 360px, 45svh);
+  aspect-ratio: 9 / 16;
+}
+
+#skyline summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+#skyline details p { color: var(--muted); font-size: 15px; max-width: 48ch; }
+
 .bill-demo {
   padding: clamp(16px, 2.7vw, 32px);
   border: 1px solid var(--line);
