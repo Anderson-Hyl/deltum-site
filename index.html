@@ -1,105 +1,174 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ec">
-  <title>Deltum — Ask for a mini-app</title>
-  <meta name="description" content="Tell Deltum what you need. Your AI model builds a mini-app you can use right in chat and save to App Hub on iPhone, iPad and Mac.">
-  <meta property="og:title" content="Deltum — Ask for a mini-app">
-  <meta property="og:type" content="website">
-  <meta property="og:description" content="Play a skyline, find a meeting time or split a pizza. Three interactive examples of what a reply in Deltum can do.">
-  <link rel="icon" href="assets/deltum-icon.svg">
-  <link rel="stylesheet" href="assets/home.css">
-  <script defer src="assets/objects.js"></script>
-  <script defer src="assets/demo.js"></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to examples</a>
-  <header>
-    <a class="logo" href="./" aria-label="Deltum home"><img src="assets/deltum-mark-white.svg" width="43" height="43" alt="">deltum</a>
-    <nav aria-label="Main">
-      <a href="#about" id="info">About</a>
-      <a href="#intro-video" id="watch" aria-label="Watch film"><span aria-hidden="true">▶</span> Watch film</a>
-      <a class="store" href="https://apps.apple.com/app/id6839977678"><img src="assets/app-store-badge.svg" width="132" height="44" alt="Download Deltum on the App Store for iPhone and iPad"></a>
-    </nav>
-  </header>
-  <main id="main">
-    <h1 class="sr">Deltum turns your words into mini-apps</h1>
-    <div class="stage">
-      <div class="art">
-        <canvas width="1520" height="1360" id="object" aria-hidden="true"></canvas>
-        <noscript><style>#object { display:none }</style><img src="assets/record.webp" alt="A miniature city rising from the grooves of a vinyl record."></noscript>
-      </div>
-      <section id="city" aria-labelledby="city-title">
-        <div class="caption"><i></i>01 / 03 <span>Hum a Skyline</span></div>
-        <h2 id="city-title">Turn my hum<br>into <em>a city.</em></h2>
-        <p>Deltum turns a request into a mini-app you can use in chat. Play this one to hear the skyline rise.</p>
-        <div class="controls music" hidden>
-          <button id="play"><i aria-hidden="true"></i><span>Play melody</span></button>
-          <div id="wave" aria-hidden="true"></div>
-          <span id="time">0:12</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <title>Deltum — Ask for a mini-app</title>
+    <meta
+      name="description"
+      content="Tell Deltum what you need. Your AI model builds a mini-app you can use right in chat and save to App Hub on iPhone, iPad and Mac."
+    />
+    <meta property="og:title" content="Deltum — Ask for a mini-app" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Play a skyline, test a room layout or draw a flower. Three interactive examples of what a reply in Deltum can do."
+    />
+    <link rel="icon" href="assets/deltum-icon.svg" />
+    <link rel="stylesheet" href="assets/home.css?v=collection1" />
+    <script defer src="assets/objects.js?v=collection1"></script>
+    <script defer src="assets/demo.js?v=collection1"></script>
+
+    <noscript
+      ><style>
+        #object {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to examples</a>
+    <header>
+      <a class="logo" href="./" aria-label="Deltum home"
+        ><img src="assets/deltum-mark-white.svg" width="43" height="43" alt="" />deltum</a
+      >
+      <nav aria-label="Main">
+        <a href="#about" id="info">About</a>
+        <a href="#intro-video" id="watch" aria-label="Watch film"
+          ><span aria-hidden="true">▶</span> Watch film</a
+        >
+        <a class="store" href="https://apps.apple.com/app/id6839977678"
+          ><img
+            src="assets/app-store-badge.svg"
+            width="132"
+            height="44"
+            alt="Download Deltum on the App Store for iPhone and iPad"
+        /></a>
+      </nav>
+    </header>
+    <main id="main">
+      <h1 class="sr">Deltum turns your words into mini-apps</h1>
+      <div class="stage" id="demo">
+        <div class="art">
+          <canvas width="1520" height="1360" id="object" aria-hidden="true"></canvas>
+          <noscript
+            ><img src="assets/record.webp" alt="A miniature city rising from the grooves of a vinyl record."
+          /></noscript>
         </div>
-      </section>
-      <section id="clock" aria-labelledby="clock-title" hidden>
-        <div class="caption"><i></i>02 / 03 <span>World Clock</span></div>
-        <h2 id="clock-title">Three cities.<br><em>One call.</em></h2>
-        <p>When can we all meet? Slide through a day in Tokyo to see the time in London and New York.</p>
-        <div class="controls">
-          <div id="cities"></div>
-          <input type="range" min="0" max="47" value="37" id="hour" aria-label="Tokyo time today">
-        </div>
-      </section>
-      <section id="split-bill" aria-labelledby="bill-title" hidden>
-        <div class="caption"><i></i>03 / 03 <span>Split Bill</span></div>
-        <h2 id="bill-title">Who owes<br><em>what?</em></h2>
-        <p>One pizza for the table. Change the bill or invite a friend to see everyone’s share.</p>
-        <div class="controls">
-          <div class="fields">
-            <label>Bill (USD)<input id="bill" aria-describedby="hint" type="number" min="0" max="9999" step="0.01" inputmode="decimal" value="48.00" required></label>
-            <div>People<div class="stepper">
-              <button id="less" aria-label="Remove a diner">−</button>
-              <span id="party">4</span>
-              <button id="more" aria-label="Add a diner">+</button>
-            </div></div>
-            <div>Each<output for="bill" id="share">$12.00</output></div>
+        <section id="city" aria-labelledby="city-title">
+          <div class="caption"><i></i>01 / 03 <span>Hum a Skyline</span></div>
+          <h2 id="city-title">Turn my hum<br />into <em>a city.</em></h2>
+          <p>
+            Deltum turns a request into a mini-app you can use in chat. Play a melody and watch taller towers
+            rise with higher notes.
+          </p>
+          <div class="controls music" hidden>
+            <button id="play"><i aria-hidden="true"></i><span>Play melody</span></button>
+            <div id="wave" aria-hidden="true"></div>
+            <span id="time">0:12</span>
           </div>
-          <small id="hint" aria-live="polite">Rounded to the nearest cent.</small>
-        </div>
-      </section>
-    </div>
-    <nav class="collection" aria-label="Try another example" hidden>
-      <button aria-controls="city" aria-pressed="true"><canvas width="180" height="161" aria-hidden="true"></canvas><span><small>01</small>Skyline</span></button>
-      <button aria-controls="clock" aria-pressed="false"><canvas width="180" height="161" aria-hidden="true"></canvas><span><small>02</small>World clock</span></button>
-      <button aria-controls="split-bill" aria-pressed="false"><canvas width="180" height="161" aria-hidden="true"></canvas><span><small>03</small>Split bill</span></button>
-      <div class="arrows">
-        <button aria-label="Previous example" id="prev">←</button>
-        <button aria-label="Next example" id="next">→</button>
+        </section>
+        <section id="room" hidden aria-labelledby="room-title">
+          <div class="caption"><i></i>02 / 03 <span>Room test</span></div>
+          <h2 id="room-title">Will the<br />sofa <em>fit?</em></h2>
+          <p>
+            Drag the two-metre sofa around the room. Can you give the door enough space to open all the way?
+          </p>
+          <output id="status" aria-live="polite"></output>
+          <div class="controls">
+            <button id="move">Slide it clear</button><button id="swing">Swing door</button>
+          </div>
+        </section>
+        <section id="garden" hidden aria-labelledby="garden-title">
+          <div class="caption"><i></i>03 / 03 <span>One-stroke garden</span></div>
+          <h2 id="garden-title">One stroke.<br /><em>Eight petals.</em></h2>
+          <p>
+            Press Clear, then draw a curve. Seven more follow your finger. Add another stroke to layer the
+            petals.
+          </p>
+          <div class="controls">
+            <button id="sample">New bloom</button><button id="undo">Undo</button
+            ><button id="clear">Clear</button>
+          </div>
+        </section>
       </div>
-    </nav>
-    <div id="announcement" class="sr" aria-live="polite"></div>
-  </main>
-  <footer>
-    <span>© 2026 Deltum</span>
-    <nav aria-label="More"><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></nav>
-  </footer>
-  <article id="about" aria-labelledby="about-title">
-    <h2 id="about-title">Ask for a <em>mini-app.</em></h2>
-    <p>Describe the tool you need in Deltum. Your AI model builds it in the chat. Ask for changes, then save it to <strong>App Hub</strong> to pick up where you left off.</p>
-    <h3>Start with an example</h3>
-    <p>These web demos run locally and reset when you reload. In Deltum, open <strong>Examples &amp; Ideas</strong> to try built-in tools offline, without a key or a Deltum account.</p>
-    <h3>Bring your own model</h3>
-    <p>To make something new, <a href="support/#providers">connect a model</a>. Chats and saved tools stay on your device. Generation requests go to your model and some features use other services. <a href="privacy/">How your data is handled</a></p>
-    <p>For iPhone, iPad and Mac running iOS 26, iPadOS 26 or macOS 26 or later.</p>
-    <a class="store" href="https://apps.apple.com/app/id6839977678"><img src="assets/app-store-badge.svg" width="132" height="44" alt="Download Deltum on the App Store for iPhone and iPad"></a>
-  </article>
-  <article id="intro-video" aria-labelledby="skyline-title">
-    <video id="skyline" controls playsinline preload="none" width="720" height="1280" poster="assets/video/hum-a-skyline-poster.webp" aria-labelledby="skyline-title">
-      <source src="assets/video/hum-a-skyline.mp4" type="video/mp4">
-      <a href="assets/video/hum-a-skyline.mp4">Watch the film (MP4)</a>
-    </video>
-    <h2 id="skyline-title">Hum a Skyline · 0:27</h2>
-    <details><summary>Video description</summary><p>In Deltum on iPhone, a tap starts 12 seconds of test tones. Buildings rise against a sunset. Higher notes raise the rooftops and louder ones light up the windows. The saved city reopens from App Hub. Music plays without narration.</p></details>
-  </article>
-</body>
+      <nav class="collection" aria-label="Try another example" hidden>
+        <button aria-controls="city" aria-pressed="true">
+          <canvas width="180" height="161" aria-hidden="true"></canvas><span><small>01</small>Skyline</span>
+        </button>
+        <button aria-controls="room" aria-pressed="false">
+          <canvas width="180" height="161" aria-hidden="true"></canvas
+          ><span><small>02</small>Sofa &amp; Door</span>
+        </button>
+        <button aria-controls="garden" aria-pressed="false">
+          <canvas width="180" height="161" aria-hidden="true"></canvas
+          ><span><small>03</small>Petal Bloom</span>
+        </button>
+        <div class="arrows">
+          <button aria-label="Previous example" id="prev">←</button>
+          <button aria-label="Next example" id="next">→</button>
+        </div>
+      </nav>
+      <div id="announcement" class="sr" aria-live="polite"></div>
+    </main>
+    <footer>
+      <span>© 2026 Deltum</span>
+      <nav aria-label="More">
+        <a href="support/">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a>
+      </nav>
+    </footer>
+    <article id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Ask for a <em>mini-app.</em></h2>
+      <p>
+        Describe the tool you need in Deltum. Your AI model builds it in the chat. Ask for changes, then save
+        it to <strong>App Hub</strong> to pick up where you left off.
+      </p>
+      <h3>Start with an example</h3>
+      <p>
+        We built these examples for the web. The tools you generate in Deltum will vary with your model. Open
+        <strong>Examples &amp; Ideas</strong> to try built-in tools offline, without a key or a Deltum
+        account.
+      </p>
+      <h3>Bring your own model</h3>
+      <p>
+        To make something new, <a href="support/#providers">connect a model</a>. Chats and saved tools stay on
+        your device. Generation requests go to your model and some features use other services.
+        <a href="privacy/">How your data is handled</a>
+      </p>
+      <p>For iPhone, iPad and Mac running iOS 26, iPadOS 26 or macOS 26 or later.</p>
+      <a class="store" href="https://apps.apple.com/app/id6839977678"
+        ><img
+          src="assets/app-store-badge.svg"
+          width="132"
+          height="44"
+          alt="Download Deltum on the App Store for iPhone and iPad"
+      /></a>
+    </article>
+    <article id="intro-video" aria-labelledby="skyline-title">
+      <video
+        id="skyline"
+        controls
+        playsinline
+        preload="none"
+        width="720"
+        height="1280"
+        poster="assets/video/hum-a-skyline-poster.webp"
+        aria-labelledby="skyline-title"
+      >
+        <source src="assets/video/hum-a-skyline.mp4" type="video/mp4" />
+        <a href="assets/video/hum-a-skyline.mp4">Watch the film (MP4)</a>
+      </video>
+      <h2 id="skyline-title">Hum a Skyline · 0:27</h2>
+      <details>
+        <summary>Video description</summary>
+        <p>
+          In Deltum on iPhone, a tap starts 12 seconds of test tones. Buildings rise against a sunset. Higher
+          notes raise the rooftops and louder ones light up the windows. The saved city reopens from App Hub.
+          Music plays without narration.
+        </p>
+      </details>
+    </article>
+  </body>
 </html>

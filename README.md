@@ -5,12 +5,12 @@ Static GitHub Pages site for Deltum. No build step or runtime dependencies.
 To preview locally, run `python3 -m http.server 8000` from this directory and open <http://localhost:8000/>. The homepage is a collection of three interactive illustrations. Use the thumbnail buttons to switch scenes. Arrow keys work when the collection has focus. Edits stay in page memory.
 
 - **Hum a Skyline** plays a 12-second score using Web Audio. The buildings rise with the notes. Sound starts only on a click. There is no microphone access. Reduce Motion leaves the illustration still and disables scene transitions.
-- **World Clock** compares half-hour intervals on today's date in Tokyo. The browser's IANA time zone data handles daylight saving in London and New York.
-- **Split Bill** redraws the pizza for one to twelve people and shows each person's share rounded to cents.
+- **Sofa & Door** lets visitors drag a two-metre sofa in a four-by-three-metre room. With the canvas focused, arrow keys move the sofa. A button toggles between blocked and clear layouts.
+- **Petal Bloom** repeats each stroke at eight angles. Clear the sample to start from a blank canvas, undo a stroke or switch among example blooms.
 
-The geometric artwork is drawn by `assets/objects.js`. The low-resolution thumbnails are rendered from the same scenes. `assets/demo.js` handles navigation, audio, time zones, bill arithmetic and native dialogs. With JavaScript off, the city uses a WebP export of the finished canvas and the product information and film appear inline.
+These are hand-built browser illustrations. They do not run an AI model, submit data or request sensor access. `assets/objects.js` contains the canvas primitives and city. `assets/demo.js` handles the room and flower scenes, the audio, navigation and native dialogs. With JavaScript off, the city uses a WebP export of the finished canvas and the product information and film appear inline.
 
-Before publishing, test the film, keyboard navigation, audio interruption when switching scenes, Tokyo midnight, and $48 split five ways ($9.60). Check both phone and desktop sizes.
+Before publishing, check phone and desktop layouts. Open the film, switch scenes during audio playback, move the sofa into and out of the door swing, and check that a second stroke preserves the first until undo or clear. Test keyboard input and Reduce Motion.
 
 ## App Store
 
