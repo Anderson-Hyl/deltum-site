@@ -12,9 +12,7 @@ The homepage links to [Deltum on the App Store](https://apps.apple.com/app/id683
 
 Source repository: `../delta-builder`. The site icon is copied from `site/assets/deltum-icon.svg`; the palette comes from `docs/brand-system/BRAND_GUIDELINES.md`.
 
-The introduction uses `assets/video/deltum-intro-web.mp4` (1440 × 810, H.264/AAC, fast-start) and `deltum-intro-poster.webp` (a frame from 1:05). The original `assets/video/deltum-intro.mp4` is kept locally and ignored by Git. When updating the film, regenerate the web copy and poster and check the duration shown in `index.html`.
-
-The 27-second Hum a Skyline film at `#skyline` uses `assets/video/hum-a-skyline.mp4` (720 × 1280, H.264/AAC, fast-start). The WebP poster is frame 717 at 30 fps. Keep the 9:16 aspect ratio, native controls, and text description in sync when replacing this clip. The page loads the poster first and leaves playback to the visitor.
+The homepage introduction is Hum a Skyline (0:27). The hero links to `#intro-video`, and existing `#skyline` links go straight to the same player. The web copy is `assets/video/hum-a-skyline.mp4` (720 × 1280, H.264/AAC, fast-start). The WebP poster is frame 717 at 30 fps. Keep the 9:16 aspect ratio, native controls, duration and text description in sync when replacing the clip. The older files remain available for direct links.
 
 The homepage screenshots are cropped and converted to WebP from `packages/DeltaBuilderKit/Tests/DeltaBuilderKitTests/__Snapshots__/AppStoreSnapshotTests/`:
 

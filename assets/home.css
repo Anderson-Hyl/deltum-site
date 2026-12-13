@@ -124,28 +124,20 @@
 
 .section-copy > p:not(.eyebrow) { max-width: 46ch; color: var(--muted); }
 
-@media (min-width: 781px) {
-  .intro-film { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-}
-
 .intro-player {
   display: block;
-  width: 100%;
+  justify-self: center;
+  width: min(100%, 360px, 45svh);
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
+  scroll-margin-top: 8svh;
   border: 1px solid var(--stage-edge);
   border-radius: clamp(12px, 2vw, 24px);
   background: #0d0e10;
 }
 
-.skyline-player {
-  justify-self: center;
-  width: min(100%, 360px, 45svh);
-  aspect-ratio: 9 / 16;
-}
-
-#skyline summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-#skyline details p { color: var(--muted); font-size: 15px; max-width: 48ch; }
+#intro-video summary { color: var(--accent); }
+#intro-video details p { color: var(--muted); font-size: 15px; max-width: 48ch; }
 
 .bill-demo {
   padding: clamp(16px, 2.7vw, 32px);
@@ -258,6 +250,7 @@
 
 @media (max-width: 780px) {
   .home-hero, .two-up { grid-template-columns: minmax(0, 1fr); }
+  .intro-player { grid-row: 1; }
   .home h1 { font-size: clamp(42px, 10vw, 68px); }
   .showcase, .bill-demo, .hub-shot { width: min(100%, 560px); justify-self: start; }
 }
