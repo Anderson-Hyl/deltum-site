@@ -2,11 +2,15 @@
 
 Static GitHub Pages site for Deltum. No build step or runtime dependencies.
 
-To preview locally, run `python3 -m http.server 8000` from this directory and open <http://localhost:8000/>. The homepage examples run locally in the browser. Split Bill, Packing Checklist and World Clock keep edits only while the page is open. The clock uses today's date in Tokyo and the browser's time zone database.
+To preview locally, run `python3 -m http.server 8000` from this directory and open <http://localhost:8000/>. The homepage is a collection of three interactive illustrations. Use the thumbnail buttons to switch scenes. Arrow keys work when the collection has focus. Edits stay in page memory.
 
-`assets/skyline.js` draws two canvases. The Play the skyline button schedules a 12-second melody with Web Audio and reveals the foreground towers in time with the notes. It never requests microphone permission. Reduce Motion keeps the skyline still. With JavaScript off, `assets/dusk.webp` shows the finished scene, the film appears inline and Split Bill is read-only.
+- **Hum a Skyline** plays a 12-second score using Web Audio. The buildings rise with the notes. Sound starts only on a click. There is no microphone access. Reduce Motion leaves the illustration still and disables scene transitions.
+- **World Clock** compares half-hour intervals on today's date in Tokyo. The browser's IANA time zone data handles daylight saving in London and New York.
+- **Split Bill** redraws the pizza for one to twelve people and shows each person's share rounded to cents.
 
-Before publishing, check both phone and desktop layouts. Play and stop the melody, open and close the film, check that five people split $268 into $53.60 each, add and remove a packing item and check the previous-day label at midnight Tokyo time.
+The geometric artwork is drawn by `assets/objects.js`. The low-resolution thumbnails are rendered from the same scenes. `assets/demo.js` handles navigation, audio, time zones, bill arithmetic and native dialogs. With JavaScript off, the city uses a WebP export of the finished canvas and the product information and film appear inline.
+
+Before publishing, test the film, keyboard navigation, audio interruption when switching scenes, Tokyo midnight, and $48 split five ways ($9.60). Check both phone and desktop sizes.
 
 ## App Store
 
@@ -18,7 +22,7 @@ Source repository: `../delta-builder`. The site icon is copied from `site/assets
 
 The homepage introduction is Hum a Skyline (0:27). The Watch film link opens the player in a native dialog. Both `#intro-video` and `#skyline` open the film directly. The web copy is `assets/video/hum-a-skyline.mp4` (720 × 1280, H.264/AAC, fast-start). The WebP poster is frame 717 at 30 fps. Keep the 9:16 aspect ratio, native controls, duration and text description in sync when replacing the clip. The older files remain available for direct links.
 
-The homepage uses the App Hub screenshot. The two previous examples remain available at their original URLs. All three are cropped and converted to WebP from `packages/DeltaBuilderKit/Tests/DeltaBuilderKitTests/__Snapshots__/AppStoreSnapshotTests/`:
+The screenshots from the earlier homepage remain at their original URLs. All three are cropped and converted to WebP from `packages/DeltaBuilderKit/Tests/DeltaBuilderKitTests/__Snapshots__/AppStoreSnapshotTests/`:
 
 | Web asset | Source snapshot | Crop (from top left) |
 | --- | --- | --- |
